@@ -26,7 +26,14 @@ export default function Invoices() {
     const [editor, setEditor] = useState<{ invoiceId?: number; copyOf?: number; clientId?: number; readOnly?: boolean } | null>(null);
     // Every invoice opens from its row: a draft or a sent one to edit, a paid or cancelled one to look at.
     const open = (i: InvoiceRow) => setEditor({ invoiceId: i.id, readOnly: !(i.status === 'draft' || i.status === 'sent') });
-    const [filter, setFilter] = useState<'all' | 'draft' | 'sent' | 'paid'>('all');
+    // The filters the phones have: what the row SAYS (an unpaid invoice past
+    // its due date is "overdue", not "sent"), the client, the job, the year it
+    // was issued, and a search box.
+    const [filter, setFilter] = useState<'all' | 'draft' | 'sent' | 'overdue' | 'paid' | 'cancelled'>('all');
+    const [client, setClient] = useState<number | ''>('');
+    const [job, setJob] = useState<number | ''>('');
+    const [year, setYear] = useState<number | ''>('');
+    const [q, setQ] = useState('');
     const [showDeleted, setShowDeleted] = useState(false);
     const [paying, setPaying] = useState<InvoiceRow | null>(null);
     const [stats, setStats] = useState(false);
@@ -62,25 +69,52 @@ export default function Invoices() {
 
     if (error && !invoices) return <div className="card danger">{error}</div>;
     if (!invoices) return <SkeletonTable rows={6} cols={7} />;
-    const list = invoices.filter(i => filter === 'all' || i.status === filter);
+    const shown = (i: InvoiceRow) => (i.is_overdue && i.status === 'sent' ? 'overdue' : i.status);
+    const yearOf = (i: InvoiceRow) => Number((i.issue_date ?? '').slice(0, 4)) || null;
+    // The choices come from the invoices themselves: only clients, jobs and years that have one.
+    const byName = (a: [number, string], b: [number, string]) => a[1].localeCompare(b[1]);
+    const clientChoices = [...new Map(invoices.filter(i => i.client_name).map(i => [i.client_id, i.client_name as string])).entries()].sort(byName);
+    const jobChoices = [...new Map(invoices.filter(i => i.job_id != null && i.job_name).map(i => [i.job_id as number, i.job_name as string])).entries()].sort(byName);
+    const yearChoices = [...new Set(invoices.map(yearOf).filter((y): y is number => y != null))].sort((a, b) => b - a);
+    const needle = q.trim().toLowerCase();
+    const list = invoices.filter(i =>
+        (filter === 'all' || shown(i) === filter)
+        && (client === '' || i.client_id === client)
+        && (job === '' || i.job_id === job)
+        && (year === '' || yearOf(i) === year)
+        && (needle === '' || i.invoice_number.toLowerCase().includes(needle) || (i.client_name ?? '').toLowerCase().includes(needle)
+            || (i.job_name ?? '').toLowerCase().includes(needle) || shown(i).includes(needle) || Number(i.total).toFixed(2).includes(needle)));
+    const filtering = filter !== 'all' || client !== '' || job !== '' || year !== '' || needle !== '';
+    const clearFilters = () => { setFilter('all'); setClient(''); setJob(''); setYear(''); setQ(''); };
     const outstanding = invoices.filter(i => i.status === 'sent' && !i.is_deleted).reduce((s, i) => s + Number(i.total), 0);
 
     return (
         <>
             <div className="toolbar">
-                <label className="field inline"><span>{tx("Show")}</span>
-                    <select value={filter} onChange={e => setFilter(e.target.value as typeof filter)}>
-                        <option value="all">{tx("All")}</option><option value="draft">{tx("Drafts")}</option><option value="sent">{tx("Sent")}</option><option value="paid">{tx("Paid")}</option>
-                    </select></label>
-                <label className="check"><input type="checkbox" checked={showDeleted} onChange={e => setShowDeleted(e.target.checked)} /> {tx("Show deleted")}</label>
+                <input className="search" placeholder={tx("Search number, client, job or amount")} value={q} onChange={e => setQ(e.target.value)} />
                 <div className="muted small">{tx("Outstanding")} {money(outstanding)}</div>
                 <span className="spacer" />
                 <button className="btn" onClick={() => setStats(true)}>{tx("Statistics")}</button>
                 <button className="btn btn-primary" onClick={() => setEditor({})}>{tx("New invoice")}</button>
             </div>
+            <div className="toolbar">
+                <label className="field inline"><span>{tx("Show")}</span>
+                    <select value={filter} onChange={e => setFilter(e.target.value as typeof filter)}>
+                        <option value="all">{tx("All")}</option><option value="draft">{tx("Drafts")}</option><option value="sent">{tx("Sent")}</option>
+                        <option value="overdue">{tx("Overdue")}</option><option value="paid">{tx("Paid")}</option><option value="cancelled">{tx("Cancelled")}</option>
+                    </select></label>
+                <label className="field inline"><span>{tx("Client")}</span>
+                    <select value={client} onChange={e => setClient(e.target.value === '' ? '' : Number(e.target.value))}><option value="">{tx("All clients")}</option>{clientChoices.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+                <label className="field inline"><span>{tx("Job")}</span>
+                    <select value={job} onChange={e => setJob(e.target.value === '' ? '' : Number(e.target.value))}><option value="">{tx("All jobs")}</option>{jobChoices.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+                <label className="field inline"><span>{tx("Year")}</span>
+                    <select value={year} onChange={e => setYear(e.target.value === '' ? '' : Number(e.target.value))}><option value="">{tx("All years")}</option>{yearChoices.map(y => <option key={y} value={y}>{y}</option>)}</select></label>
+                <label className="check"><input type="checkbox" checked={showDeleted} onChange={e => setShowDeleted(e.target.checked)} /> {tx("Show deleted")}</label>
+                {filtering && <button className="btn btn-sm" onClick={clearFilters}>{tx("Clear filters")}</button>}
+            </div>
             {error && <p className="error-line">{error}</p>}
             <div className="card card-flush">
-                {list.length === 0 ? <div className="empty">{tx("No invoices here.")}</div> : (
+                {list.length === 0 ? <div className="empty">{filtering ? tx("No invoices match these filters.") : tx("No invoices here.")}</div> : (
                     <table className="table table-hover">
                         <thead><tr><th>{tx("Number")}</th><th>{tx("Client")}</th><th>{tx("Job")}</th><th>{tx("Issued")}</th><th>{tx("Due")}</th><th>{tx("Total")}</th><th>{tx("Status")}</th><th></th></tr></thead>
                         <tbody>

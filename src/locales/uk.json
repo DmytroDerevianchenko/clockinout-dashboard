@@ -872,7 +872,11 @@
     "Waiting for their Accept": "Очікує на прийняття",
     "They have an account. Your invitation is waiting for their Accept.": "Обліковий запис є. Ваше запрошення чекає, поки людина його прийме.",
     "Has an account · invite them": "Має обліковий запис · запросіть",
-    "They have an account, but no invitation is waiting (declined or expired). Send it again.": "Обліковий запис є, але запрошення не очікує (відхилене або прострочене). Надішліть ще раз."
+    "They have an account, but no invitation is waiting (declined or expired). Send it again.": "Обліковий запис є, але запрошення не очікує (відхилене або прострочене). Надішліть ще раз.",
+    "Search number, client, job or amount": "Пошук за номером, клієнтом, роботою або сумою",
+    "All clients": "Усі клієнти",
+    "Clear filters": "Скинути фільтри",
+    "No invoices match these filters.": "Жоден рахунок не відповідає цим фільтрам."
   },
   "plurals": {
     "Added {n} shifts to {0}": {

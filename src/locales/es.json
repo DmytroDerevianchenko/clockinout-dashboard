@@ -872,7 +872,11 @@
     "Waiting for their Accept": "Esperando que acepte",
     "They have an account. Your invitation is waiting for their Accept.": "Ya tiene cuenta. Tu invitación espera a que la acepte.",
     "Has an account · invite them": "Tiene cuenta · invítalo",
-    "They have an account, but no invitation is waiting (declined or expired). Send it again.": "Tiene cuenta, pero no hay ninguna invitación pendiente (rechazada o caducada). Envíala de nuevo."
+    "They have an account, but no invitation is waiting (declined or expired). Send it again.": "Tiene cuenta, pero no hay ninguna invitación pendiente (rechazada o caducada). Envíala de nuevo.",
+    "Search number, client, job or amount": "Buscar número, cliente, trabajo o importe",
+    "All clients": "Todos los clientes",
+    "Clear filters": "Quitar filtros",
+    "No invoices match these filters.": "Ninguna factura coincide con estos filtros."
   },
   "plurals": {
     "Added {n} shifts to {0}": {

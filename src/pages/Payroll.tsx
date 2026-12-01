@@ -31,7 +31,12 @@ export default function Payroll() {
     const [data, setData] = useState<{ periods: PayPeriod[]; years: number[]; earned: number; paid: number } | null>(null);
     const [names, setNames] = useState<Names>(new Map());
     const [error, setError] = useState<string | null>(null);
-    const [open, setOpen] = useState<number | null>(null);          // expanded period id
+    // Which periods are unfolded. SEVERAL can be open at once (the same rule on
+    // the phones): comparing this period with the last one is a real task, and
+    // a list that closes one card when you open another jumps under the eye.
+    // It starts with the current period open and the rest folded.
+    const [open, setOpen] = useState<Set<number>>(new Set());
+    const toggle = (id: number) => setOpen(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
     const [detail, setDetail] = useState<{ period: PayPeriod; b: UserBalance } | null>(null);
     const [busy, setBusy] = useState<string | null>(null);
     const [config, setConfig] = useState(false);
@@ -62,7 +67,8 @@ export default function Payroll() {
             if (tick === 0) {
                 const now = Date.now();
                 const current = periods.find(x => Date.parse(x.start_date) <= now && now <= Date.parse(x.end_date));
-                setOpen(current?.id ?? periods[0]?.id ?? null);
+                const first = current?.id ?? periods[0]?.id;
+                setOpen(new Set(first == null ? [] : [first]));
             }
             // Keep an open details card in step with the fresh row.
             setDetail(d => {
@@ -138,14 +144,14 @@ export default function Payroll() {
             <div className="periods">
                 {data.periods.map(p => {
                     const t = totals.get(p.id)!;
-                    const isOpen = open === p.id;
+                    const isOpen = open.has(p.id);
                     const rows = (p.userBalances ?? []).filter(b => n(b.totalHours) > 0 || b.hasPayrollRun || n(b.totalPaid) > 0)
                         .sort((a, b) => (names.get(a.userId)?.full_name ?? '').localeCompare(names.get(b.userId)?.full_name ?? ''));
                     const outstanding = t.net - t.paid;
                     const rm = remit.get(p.id);
                     return (
                         <div key={p.id} className={'card card-flush period' + (isOpen ? ' open' : '')}>
-                            <button className="period-head" onClick={() => setOpen(isOpen ? null : p.id)}>
+                            <button className="period-head" aria-expanded={isOpen} onClick={() => toggle(p.id)}>
                                 <div>
                                     <strong>{periodLabel(p)}</strong>
                                     <div className="faint small">{txn(t.people, '{n} person', '{n} people')} · {hours(t.hours)}{p.status !== 'open' ? ` · ${p.status}` : ''}</div>
