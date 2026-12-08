@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ApiError } from '../api/client';
-import { team, type RosterUser, money, dateOnly, dateTime, employmentLabel, statusLabel, num, PROVINCES, joinShort, joinLong } from '../api/team';
+import { team, type RosterUser, money, dateOnly, dateTime, employmentLabel, statusLabel, num, PROVINCES, joinShort, joinLong, dayNames } from '../api/team';
 import { useAuth } from '../auth';
 import { SkeletonRecord } from '../components/Skeleton';
 import Dialog, { SaveFooter } from '../components/Dialog';
@@ -69,12 +69,14 @@ export default function Person() {
         if (!session || !org || !user) return;
         try {
             const r = await team.scheduleSettings(session.userId, org.organization_id, user.id, s);
-            if (s.scheduleRepeats) toast(r.shiftsAdded > 0 ? tx("Repeating: {0} coming shifts planned.", r.shiftsAdded) : tx("Repeating. Nothing to add right now: the coming weeks are already planned, or there is no published week yet to copy."));
+            if (s.scheduleRepeats) toast(tx("Usual week saved: {0}. {1} coming shifts planned.", dayNames(r.usualWeek?.days), r.shiftsAdded));
             else if (s.hoursFromSchedule) toast(tx("From now on their finished planned shifts are recorded as hours."));
             else toast(tx("Saved"));
             reload();
         } catch (e) { toast(e instanceof ApiError ? e.message : tx("Could not save"), 'error'); }
     };
+
+    const [scheduleHelp, setScheduleHelp] = useState(false);
 
     if (error) return <div className="card danger">{error}</div>;
     if (!data) return <SkeletonRecord groups={3} rows={4} />;
@@ -174,11 +176,11 @@ export default function Person() {
                 </section>
 
                 <section className="card card-flush">
-                    <div className="eyebrow">{tx("Schedule")}</div>
-                    <p className="muted small pad">{tx("For someone who does not clock in. Plan their week in Schedule and publish it: each planned shift is recorded as hours when it ends. To skip a day, delete that day’s planned shift first.")}</p>
+                    <div className="eyebrow">{tx("Schedule")} <button type="button" className="btn btn-sm help-q" title={tx("How it works")} aria-label={tx("How it works")} onClick={() => setScheduleHelp(true)}>?</button></div>
+                    <p className="muted small pad">{tx("For someone who does not clock in: plan their week in Schedule, publish it, and let it run.")}</p>
                     <Row label={tx("Hours follow the schedule")} value={user.hours_from_schedule ? tx("On") : tx("Off")}
                         onClick={() => setSchedule({ hoursFromSchedule: !user.hours_from_schedule })} />
-                    <Row label={tx("Repeat the schedule every week")} value={user.schedule_repeats ? tx("On") : tx("Off")}
+                    <Row label={tx("Repeat the schedule every week")} value={user.schedule_repeats ? (user.schedule_repeat_days?.length ? tx("On · {0}", dayNames(user.schedule_repeat_days)) : tx("On")) : tx("Off")}
                         onClick={() => setSchedule({ scheduleRepeats: !user.schedule_repeats })} />
                 </section>
 
@@ -227,6 +229,7 @@ export default function Person() {
             )}
             {editor?.kind === 'rate' && <RateDialog user={user} onClose={() => setEditor(null)} onSave={async (rate, salary) => { await save('current_rate', rate); if (salary !== undefined) await save('salary_amount', salary); }} />}
             {editor?.kind === 'balance' && <BalanceDialog userId={user.id} name={user.full_name} onClose={() => setEditor(null)} onChanged={() => setOwedTick(t => t + 1)} />}
+            {scheduleHelp && <ScheduleHelp onClose={() => setScheduleHelp(false)} />}
             {editor?.kind === 'tax' && <TaxProfileDialog user={user} onClose={() => setEditor(null)} onDone={() => { setEditor(null); reload(); }} onError={m => toast(m, 'error')} />}
             {editor?.kind === 'clockin' && <ClockInDialog user={user} onClose={() => setEditor(null)} onDone={() => { setEditor(null); reload(); }} />}
             {editor?.kind === 'end' && session && org && (
@@ -371,6 +374,32 @@ function TaxProfileDialog({ user, onClose, onDone, onError }: { user: RosterUser
                     <label key={l} className="field"><span>{l}</span><input inputMode="decimal" value={opening[i]} placeholder="0" onChange={e => setOpening(o => o.map((x, j) => j === i ? dec(e.target.value) : x))} /></label>
                 ))}
             </div>
+        </Dialog>
+    );
+}
+
+// The "?" beside the two schedule switches. Only what a person needs to
+// predict what will happen — the full rules are the server's
+// (services/scheduleHours.service.js).
+function ScheduleHelp({ onClose }: { onClose: () => void }) {
+    return (
+        <Dialog title={tx("How the schedule switches work")} wide onClose={onClose}
+            footer={<button className="btn btn-primary" type="button" onClick={onClose}>{tx("Close")}</button>}>
+            <h3>{tx("Hours follow the schedule")}</h3>
+            <ul className="help-list">
+                <li>{tx("Each published shift is recorded as hours when it ends.")}</li>
+                <li>{tx("It starts when you switch it on. Earlier days are not filled in.")}</li>
+                <li>{tx("If the person clocked in that day, nothing is added.")}</li>
+                <li>{tx("A day off: delete that day’s shift in Schedule before it ends.")}</li>
+            </ul>
+            <h3>{tx("Repeat the schedule every week")}</h3>
+            <ul className="help-list">
+                <li>{tx("Switching it on saves their usual week: the latest week you have published for them.")}</li>
+                <li>{tx("A new week is planned from it every Monday, two weeks ahead.")}</li>
+                <li>{tx("Anything you change in Schedule afterwards (a day deleted, a shift moved) changes that week only.")}</li>
+                <li>{tx("To change the usual week: set next week up the way you want, then switch this off and on.")}</li>
+                <li>{tx("Switching it off stops the planning. Shifts already planned stay.")}</li>
+            </ul>
         </Dialog>
     );
 }

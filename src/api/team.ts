@@ -19,6 +19,8 @@ export type RosterUser = {
     // For people who do not punch a clock: finished planned shifts become their
     // hours, and/or their planned week is copied forward every week.
     hours_from_schedule?: boolean; schedule_repeats?: boolean;
+    // the weekdays (1 = Monday) of their saved usual week; null when the repeat is off
+    schedule_repeat_days?: number[] | null;
     tax_registration_number: string | null;
     street: string | null; unit_number: string | null; city: string | null; state: string | null; postal_code: string | null; country: string | null;
     created_at: string; updated_at: string; last_login: string | null; joined_at: string | null; org_last_login: string | null;
@@ -45,7 +47,7 @@ export const team = {
     // The two schedule switches on a person. Leave one out to keep it as it is.
     // shiftsAdded: how many coming shifts the weekly repeat planned just now.
     scheduleSettings: (userId: number, organizationId: number, targetUserId: number, s: { hoursFromSchedule?: boolean; scheduleRepeats?: boolean }) =>
-        api<{ status: string; hoursFromSchedule: boolean; scheduleRepeats: boolean; shiftsAdded: number }>('/schedule/person-settings', { userId, organizationId, targetUserId, ...s }),
+        api<{ status: string; hoursFromSchedule: boolean; scheduleRepeats: boolean; shiftsAdded: number; usualWeek: { days: number[]; shifts: number } | null }>('/schedule/person-settings', { userId, organizationId, targetUserId, ...s }),
 
     // One field, the server's whitelist decides (same as the phone's updateField).
     updateField: (userId: number, organizationId: number, targetUserId: number, field: string, value: string) =>
@@ -126,6 +128,11 @@ export function joinLong(u: { join_state?: string }): string {
         default: return tx("Not joined yet");
     }
 }
+
+// "Mon, Tue, Wed" from weekday numbers (1 = Monday), in the dashboard's language.
+// 2024-01-01 was a Monday, which makes it a handy ruler.
+export const dayNames = (days: number[] | null | undefined) =>
+    (days ?? []).map(d => new Date(Date.UTC(2024, 0, d)).toLocaleDateString(lang(), { weekday: 'short', timeZone: 'UTC' })).join(', ');
 
 export const dateOnly = (iso: string | null | undefined) => iso ? new Date(iso.slice(0, 10) + 'T12:00:00').toLocaleDateString(lang(), { year: 'numeric', month: 'short', day: 'numeric' }) : '';
 export const dateTime = (iso: string | null | undefined) => iso ? new Date(iso).toLocaleString(lang(), { dateStyle: 'medium', timeStyle: 'short' }) : '';

@@ -348,6 +348,9 @@ tr.muted td { color: var(--ink-muted); }
 .modal-wide { width: 680px; }
 .modal-xwide { width: 920px; }
 /* A fieldset used only to switch a whole form off (read-only views): no frame of its own. */
+/* The small "?" beside a group's title, and the list it opens. */
+.help-q { margin-left: 8px; padding: 0 8px; min-width: 24px; line-height: 20px; border-radius: 999px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.help-list { margin: 6px 0 16px; padding-left: 20px; } .help-list li { margin: 6px 0; line-height: 1.45; }
 fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
 fieldset.plain:disabled input, fieldset.plain:disabled select, fieldset.plain:disabled textarea { opacity: 1; color: var(--ink); cursor: default; }
 fieldset.plain:disabled .btn { display: none; }
