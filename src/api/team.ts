@@ -16,6 +16,9 @@ export type RosterUser = {
     user_tz: string | null; week_hours: number; current_rate: number | null; salary_amount: number | null;
     notes: string | null; geofence_enabled: boolean | null; geofence_radius: number | null;
     phone_number: string | null; employment_type: string | null; status: string; joined: boolean;
+    // For people who do not punch a clock: finished planned shifts become their
+    // hours, and/or their planned week is copied forward every week.
+    hours_from_schedule?: boolean; schedule_repeats?: boolean;
     tax_registration_number: string | null;
     street: string | null; unit_number: string | null; city: string | null; state: string | null; postal_code: string | null; country: string | null;
     created_at: string; updated_at: string; last_login: string | null; joined_at: string | null; org_last_login: string | null;
@@ -38,6 +41,11 @@ export const num = n;
 export const team = {
     roster: (userId: number, organizationId: number) =>
         api<RosterReply>('/users', { userId, organizationId }),
+
+    // The two schedule switches on a person. Leave one out to keep it as it is.
+    // shiftsAdded: how many coming shifts the weekly repeat planned just now.
+    scheduleSettings: (userId: number, organizationId: number, targetUserId: number, s: { hoursFromSchedule?: boolean; scheduleRepeats?: boolean }) =>
+        api<{ status: string; hoursFromSchedule: boolean; scheduleRepeats: boolean; shiftsAdded: number }>('/schedule/person-settings', { userId, organizationId, targetUserId, ...s }),
 
     // One field, the server's whitelist decides (same as the phone's updateField).
     updateField: (userId: number, organizationId: number, targetUserId: number, field: string, value: string) =>

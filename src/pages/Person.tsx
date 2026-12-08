@@ -63,6 +63,19 @@ export default function Person() {
     }, [session, org, user, reload]);
 
 
+    // The two schedule switches (their own endpoint; the server stamps "since"
+    // and plans the coming weeks when the repeat goes on).
+    const setSchedule = async (s: { hoursFromSchedule?: boolean; scheduleRepeats?: boolean }) => {
+        if (!session || !org || !user) return;
+        try {
+            const r = await team.scheduleSettings(session.userId, org.organization_id, user.id, s);
+            if (s.scheduleRepeats) toast(r.shiftsAdded > 0 ? tx("Repeating: {0} coming shifts planned.", r.shiftsAdded) : tx("Repeating. Plan one week for them in Schedule and it will be copied forward."));
+            else if (s.hoursFromSchedule) toast(tx("From now on their finished planned shifts are recorded as hours."));
+            else toast(tx("Saved"));
+            reload();
+        } catch (e) { toast(e instanceof ApiError ? e.message : tx("Could not save"), 'error'); }
+    };
+
     if (error) return <div className="card danger">{error}</div>;
     if (!data) return <SkeletonRecord groups={3} rows={4} />;
     if (!user) return <div className="card">{tx("This person is not on the team.")} <Link to="/team">{tx("Back to Team")}</Link></div>;
@@ -158,6 +171,15 @@ export default function Person() {
                         placeholder={tx("Loading…")} tone={owedRow && owedRow.owed > 0.005 ? 'danger' : undefined} onClick={() => setEditor({ kind: 'balance' })} />}
                     <Row label={tx("Notes")} value={user.notes} placeholder={tx("Optional — tap to add")} onClick={() => setEditor(text('notes', tx('Notes'), user.notes))} />
                     <Row label={tx("Geofencing")} value={user.geofence_enabled ? tx("Enabled ({0} m)", user.geofence_radius ?? 100) : tx("Disabled")} />
+                </section>
+
+                <section className="card card-flush">
+                    <div className="eyebrow">{tx("Schedule")}</div>
+                    <p className="muted small pad">{tx("For someone who does not clock in. Plan their week in Schedule and publish it: each planned shift is recorded as hours when it ends. To skip a day, delete that day’s planned shift first.")}</p>
+                    <Row label={tx("Hours follow the schedule")} value={user.hours_from_schedule ? tx("On") : tx("Off")}
+                        onClick={() => setSchedule({ hoursFromSchedule: !user.hours_from_schedule })} />
+                    <Row label={tx("Repeat the schedule every week")} value={user.schedule_repeats ? tx("On") : tx("Off")}
+                        onClick={() => setSchedule({ scheduleRepeats: !user.schedule_repeats })} />
                 </section>
 
                 <section className="card card-flush">

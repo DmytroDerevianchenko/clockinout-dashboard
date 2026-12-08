@@ -150,7 +150,7 @@ export default function Schedule() {
                                             <span className="plan-time">{fmtTime(s.startsAt)} – {fmtTime(s.endsAt)}</span>
                                             <strong>{s.userName ?? tx("Open slot")}</strong>
                                             <span className="faint small">{s.jobName}</span>
-                                            <span className="plan-tags">{s.status === 'draft' && <span className="pill caution">{tx("Draft")}</span>}{verdictPill(variance.get(s.id))}</span>
+                                            <span className="plan-tags">{s.status === 'draft' && <span className="pill caution">{tx("Draft")}</span>}{s.recorded && <span className="pill live" title={tx("Recorded as hours when it ended")}>{tx("Recorded")}</span>}{s.repeated && !s.recorded && <span className="pill" title={tx("Planned by the weekly repeat")}>{tx("Repeats")}</span>}{verdictPill(variance.get(s.id))}</span>
                                         </button>
                                     ))}
                                 </section>

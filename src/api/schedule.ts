@@ -12,6 +12,8 @@ import { api, apiGet } from './client';
 export type Planned = {
     id: number; jobId: number; jobName: string; userId: number | null; userName: string | null; hourlyRate: number | null;
     startsAt: string; endsAt: string; note: string | null; status: 'draft' | 'published';
+    // this planned shift was written into the timesheet / was planned by the weekly repeat
+    recorded?: boolean; repeated?: boolean;
 };
 export type NewShift = { jobId: number; userId: number | null; startsAt: string; endsAt: string; note?: string | null };
 export type Warning = { index: number; conflicts: { id: number | null; jobName: string; startsAt: string; endsAt: string }[] };

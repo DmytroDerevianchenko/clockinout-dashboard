@@ -876,7 +876,18 @@
     "Search number, client, job or amount": "Пошук за номером, клієнтом, роботою або сумою",
     "All clients": "Усі клієнти",
     "Clear filters": "Скинути фільтри",
-    "No invoices match these filters.": "Жоден рахунок не відповідає цим фільтрам."
+    "No invoices match these filters.": "Жоден рахунок не відповідає цим фільтрам.",
+    "Hours follow the schedule": "Години за графіком",
+    "Repeat the schedule every week": "Повторювати графік щотижня",
+    "For someone who does not clock in. Plan their week in Schedule and publish it: each planned shift is recorded as hours when it ends. To skip a day, delete that day’s planned shift first.": "Для людини, яка не відмічається. Сплануйте її тиждень у «Графіку» й опублікуйте: кожна запланована зміна записується як години після її завершення. Щоб пропустити день, заздалегідь видаліть заплановану зміну цього дня.",
+    "Repeating: {0} coming shifts planned.": "Повторюється: заплановано найближчих змін — {0}.",
+    "Repeating. Plan one week for them in Schedule and it will be copied forward.": "Повторюється. Сплануйте для цієї людини один тиждень у «Графіку», і його буде скопійовано далі.",
+    "From now on their finished planned shifts are recorded as hours.": "Відтепер її завершені заплановані зміни записуються як години.",
+    "Recorded as hours when it ended": "Записано як години після завершення",
+    "Recorded": "Записано",
+    "Planned by the weekly repeat": "Заплановано щотижневим повторенням",
+    "Repeats": "Повторюється",
+    "On": "Увімкнено"
   },
   "plurals": {
     "Added {n} shifts to {0}": {
