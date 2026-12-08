@@ -881,13 +881,13 @@
     "Repeat the schedule every week": "Repetir el horario cada semana",
     "For someone who does not clock in. Plan their week in Schedule and publish it: each planned shift is recorded as hours when it ends. To skip a day, delete that day’s planned shift first.": "Para alguien que no registra su entrada. Planifica su semana en Horario y publícala: cada turno planificado se registra como horas cuando termina. Para saltar un día, elimina antes el turno planificado de ese día.",
     "Repeating: {0} coming shifts planned.": "Se repite: {0} próximos turnos planificados.",
-    "Repeating. Plan one week for them in Schedule and it will be copied forward.": "Se repite. Planifica una semana para esta persona en Horario y se copiará hacia adelante.",
     "From now on their finished planned shifts are recorded as hours.": "A partir de ahora sus turnos planificados terminados se registran como horas.",
     "Recorded as hours when it ended": "Registrado como horas al terminar",
     "Recorded": "Registrado",
     "Planned by the weekly repeat": "Planificado por la repetición semanal",
     "Repeats": "Se repite",
-    "On": "Activado"
+    "On": "Activado",
+    "Repeating. Nothing to add right now: the coming weeks are already planned, or there is no published week yet to copy.": "Se repite. No hay nada que añadir ahora: las próximas semanas ya están planificadas, o aún no hay una semana publicada que copiar."
   },
   "plurals": {
     "Added {n} shifts to {0}": {

@@ -69,7 +69,7 @@ export default function Person() {
         if (!session || !org || !user) return;
         try {
             const r = await team.scheduleSettings(session.userId, org.organization_id, user.id, s);
-            if (s.scheduleRepeats) toast(r.shiftsAdded > 0 ? tx("Repeating: {0} coming shifts planned.", r.shiftsAdded) : tx("Repeating. Plan one week for them in Schedule and it will be copied forward."));
+            if (s.scheduleRepeats) toast(r.shiftsAdded > 0 ? tx("Repeating: {0} coming shifts planned.", r.shiftsAdded) : tx("Repeating. Nothing to add right now: the coming weeks are already planned, or there is no published week yet to copy."));
             else if (s.hoursFromSchedule) toast(tx("From now on their finished planned shifts are recorded as hours."));
             else toast(tx("Saved"));
             reload();
