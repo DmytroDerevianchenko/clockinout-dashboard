@@ -103,7 +103,6 @@ export function OrgList() {
                     {session.organizations.map(m => {
                         const current = m.organization_id === org?.organization_id;
                         const isDefault = m.organization_id === session.defaultOrganizationId;
-                        const admin = m.role === 'employer' || m.is_admin;
                         return (
                             <tr key={m.organization_id}>
                                 <td><strong>{m.name}</strong>{current && <span className="pill live">{tx("Open now")}</span>}{isDefault && <span className="pill">{tx("Default")}</span>}
@@ -111,9 +110,11 @@ export function OrgList() {
                                 <td className="actions">
                                     {!current && <button className="btn btn-sm" onClick={() => setOrgId(m.organization_id)}>{tx("Open")}</button>}
                                     {!isDefault && <button className="btn btn-sm" disabled={busy === m.organization_id} onClick={() => makeDefault(m)}>{tx("Make default")}</button>}
-                                    {admin && <button className="btn btn-sm btn-danger" onClick={() => setDeleting(m)}>{tx("Delete")}</button>}
-                                    {/* anyone but the person who created it may leave; the creator closes it instead */}
-                                    {m.role !== 'employer' && <button className="btn btn-sm btn-danger" onClick={() => setLeaving(m)}>{tx("Leave")}</button>}
+                                    {/* exactly one way out: the person who created it deletes it (for everyone);
+                                        everyone else, a granted admin included, leaves. The server refuses the other. */}
+                                    {m.role === 'employer'
+                                        ? <button className="btn btn-sm btn-danger" onClick={() => setDeleting(m)}>{tx("Delete")}</button>
+                                        : <button className="btn btn-sm btn-danger" onClick={() => setLeaving(m)}>{tx("Leave")}</button>}
                                 </td>
                             </tr>
                         );
