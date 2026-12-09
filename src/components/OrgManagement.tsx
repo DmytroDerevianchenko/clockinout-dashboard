@@ -80,6 +80,7 @@ export function OrgList() {
     const toast = useToast();
     const [creating, setCreating] = useState(false);
     const [deleting, setDeleting] = useState<Membership | null>(null);
+    const [leaving, setLeaving] = useState<Membership | null>(null);
     const [busy, setBusy] = useState<number | null>(null);
     if (!session) return null;
 
@@ -111,6 +112,8 @@ export function OrgList() {
                                     {!current && <button className="btn btn-sm" onClick={() => setOrgId(m.organization_id)}>{tx("Open")}</button>}
                                     {!isDefault && <button className="btn btn-sm" disabled={busy === m.organization_id} onClick={() => makeDefault(m)}>{tx("Make default")}</button>}
                                     {admin && <button className="btn btn-sm btn-danger" onClick={() => setDeleting(m)}>{tx("Delete")}</button>}
+                                    {/* anyone but the person who created it may leave; the creator closes it instead */}
+                                    {m.role !== 'employer' && <button className="btn btn-sm btn-danger" onClick={() => setLeaving(m)}>{tx("Leave")}</button>}
                                 </td>
                             </tr>
                         );
@@ -119,6 +122,7 @@ export function OrgList() {
             </table>
             {creating && <CreateOrgDialog onClose={() => setCreating(false)} />}
             {deleting && <DeleteOrgDialog m={deleting} onClose={() => setDeleting(null)} />}
+            {leaving && <LeaveOrgDialog m={leaving} onClose={() => setLeaving(null)} />}
         </section>
     );
 }
@@ -166,9 +170,31 @@ function CreateOrgDialog({ onClose }: { onClose: () => void }) {
                 <label className="field"><span>{tx("Week starts on")}</span>
                     <select value={f.startDay} onChange={set('startDay')}>{['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(d => <option key={d} value={d}>{tx(d)}</option>)}</select></label>
                 <label className="field"><span>{tx("Default employment type")}</span>
-                    <select value={f.type} onChange={set('type')}><option value="full_time">{tx("Full-time")}</option><option value="part_time">{tx("Part-time")}</option><option value="casual">{tx("Casual")}</option><option value="contractor">{tx("Contractor")}</option></select></label>
+                    <select value={f.type} onChange={set('type')}><option value="full_time">{tx("Full-time")}</option><option value="part_time">{tx("Part-time")}</option><option value="casual">{tx("Casual")}</option><option value="contractor">{tx("Independent Contractor")}</option></select></label>
             </div>
             {rule && <p className="muted small">{tx('Free while ClockInOut is in early access.')} {tx('When billing starts:')} {ruleSentence(rule)} {tx('You will be told at least {0} days before billing starts.', rule.noticeDays)}</p>}
+            {error && <p className="error-line">{error}</p>}
+        </Dialog>
+    );
+}
+
+// Leaving: the organization goes from this person's list; the employer keeps
+// their record, hours and pay (the server's leave.service.js has the rules).
+function LeaveOrgDialog({ m, onClose }: { m: Membership; onClose: () => void }) {
+    const { refresh } = useAuth();
+    const toast = useToast();
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    async function go() {
+        setSaving(true); setError(null);
+        try { await orgApi.leave(m.organization_id); await refresh(); toast(tx("You left {0}", m.name)); onClose(); }
+        catch (e) { setError(e instanceof ApiError ? e.message : tx("Could not leave the organization")); setSaving(false); }
+    }
+
+    return (
+        <Dialog title={tx("Leave {0}?", m.name)} onClose={onClose} footer={<SaveFooter onCancel={onClose} onSave={go} saving={saving} label={tx("Leave organization")} />}>
+            <p className="muted">{tx("It disappears from your list and you can no longer clock in there. Your hours, pay and paystubs stay with your employer, so download any paystub you need first. To come back, your employer invites you again.")}</p>
             {error && <p className="error-line">{error}</p>}
         </Dialog>
     );

@@ -115,6 +115,7 @@ export function joinShort(u: { join_state?: string }): string {
         case 'invited_no_account': return tx("Invited · no account yet");
         case 'invited': return tx("Waiting for their Accept");
         case 'not_invited': return tx("Has an account · invite them");
+        case 'left': return tx("Left the organization");
         default: return tx("Not joined");
     }
 }
@@ -125,6 +126,7 @@ export function joinLong(u: { join_state?: string }): string {
         case 'invited_no_account': return tx("Invited. They haven’t created their account yet.");
         case 'invited': return tx("They have an account. Your invitation is waiting for their Accept.");
         case 'not_invited': return tx("They have an account, but no invitation is waiting (declined or expired). Send it again.");
+        case 'left': return tx("They left the organization. Their record, hours and pay stay here. To bring them back, send an invitation.");
         default: return tx("Not joined yet");
     }
 }
@@ -138,7 +140,7 @@ export const dateOnly = (iso: string | null | undefined) => iso ? new Date(iso.s
 export const dateTime = (iso: string | null | undefined) => iso ? new Date(iso).toLocaleString(lang(), { dateStyle: 'medium', timeStyle: 'short' }) : '';
 export const timeOnly = (iso: string | null | undefined) => iso ? new Date(iso).toLocaleTimeString(lang(), { hour: 'numeric', minute: '2-digit' }) : '';
 export const employmentLabel = (t: string | null | undefined) =>
-    ({ full_time: tx('Full-time'), part_time: tx('Part-time'), casual: tx('Casual'), contractor: tx('Contractor'), salary: tx('Salaried') } as Record<string, string>)[t ?? ''] ?? (t ?? tx('Not set'));
+    ({ full_time: tx('Full-time'), part_time: tx('Part-time'), casual: tx('Casual'), contractor: tx('Independent Contractor'), salary: tx('Salaried') } as Record<string, string>)[t ?? ''] ?? (t ?? tx('Not set'));
 export const statusLabel = (s: string) => ({ active: tx('Active'), inactive: tx('Inactive'), terminated: tx('Terminated'), pending: tx('Pending'), deleted: tx('Deleted') } as Record<string, string>)[s] ?? s;
 export const PROVINCES = ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Nova Scotia',
     'Northwest Territories', 'Nunavut', 'Ontario', 'Prince Edward Island', 'Saskatchewan', 'Yukon'];

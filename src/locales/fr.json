@@ -898,7 +898,27 @@
     "To change the usual week: set next week up the way you want, then switch this off and on.": "Pour changer la semaine habituelle : préparez la semaine prochaine comme vous la voulez, puis désactivez et réactivez ce réglage.",
     "Switching it off stops the planning. Shifts already planned stay.": "La désactivation arrête la planification. Les quarts déjà planifiés restent.",
     "On · {0}": "Activé · {0}",
-    "Usual week saved: {0}. {1} coming shifts planned.": "Semaine habituelle enregistrée : {0}. {1} prochains quarts planifiés."
+    "Usual week saved: {0}. {1} coming shifts planned.": "Semaine habituelle enregistrée : {0}. {1} prochains quarts planifiés.",
+    "Left the organization": "A quitté l’organisation",
+    "They left the organization. Their record, hours and pay stay here. To bring them back, send an invitation.": "Cette personne a quitté l’organisation. Sa fiche, ses heures et sa paie restent ici. Pour la faire revenir, envoyez-lui une invitation.",
+    "Independent Contractor": "Entrepreneur indépendant",
+    "Leave": "Quitter",
+    "You left {0}": "Vous avez quitté {0}",
+    "Could not leave the organization": "Impossible de quitter l’organisation",
+    "Leave {0}?": "Quitter {0} ?",
+    "Leave organization": "Quitter l’organisation",
+    "It disappears from your list and you can no longer clock in there. Your hours, pay and paystubs stay with your employer, so download any paystub you need first. To come back, your employer invites you again.": "Elle disparaît de votre liste et vous ne pourrez plus y pointer. Vos heures, votre paie et vos bulletins restent chez votre employeur : téléchargez d’abord les bulletins dont vous avez besoin. Pour revenir, votre employeur vous invite de nouveau.",
+    "After {0} h a week, ×{1}": "Après {0} h par semaine, ×{1}",
+    "{0}% on every pay": "{0} % sur chaque paie",
+    "Holiday pay and premium for hours worked": "Indemnité de jour férié et prime pour les heures travaillées",
+    "Shift reminder (minutes before)": "Rappel de quart (minutes avant)",
+    "Each person gets a notification this long before a planned shift starts (5 to 240 minutes).": "Chaque personne reçoit une notification ce nombre de minutes avant le début d’un quart planifié (de 5 à 240 minutes).",
+    "Movement threshold (metres)": "Seuil de déplacement (mètres)",
+    "Every {0} minutes the app checks where each person on the clock is. If they have moved more than {1} m from the last recorded spot, a “Location Changed” point is added to the route map. A smaller distance gives a more detailed route.": "Toutes les {0} minutes, l’application vérifie où se trouve chaque personne en poste. Si elle s’est déplacée de plus de {1} m depuis le dernier point enregistré, un point « Changement de position » est ajouté à la carte du trajet. Une distance plus petite donne un trajet plus détaillé.",
+    "Suggested ({0}% of gross): {1} — click to apply": "Suggéré ({0} % du brut) : {1} — cliquez pour l’appliquer",
+    "No GST/HST registration number is on file for this person, so no tax is added automatically. Apply it only if they are registered and charge it, and add their number in Team.": "Aucun numéro d’inscription TPS/TVH n’est au dossier pour cette personne ; aucune taxe n’est donc ajoutée automatiquement. Appliquez-la seulement si elle est inscrite et la facture, et ajoutez son numéro dans Équipe.",
+    "GST/HST registration #": "N° d’inscription TPS/TVH",
+    "Not on file — no GST/HST is added to their pay": "Absent du dossier — aucune TPS/TVH n’est ajoutée à sa paie"
   },
   "plurals": {
     "Added {n} shifts to {0}": {
@@ -1027,6 +1047,10 @@
     "{n} people with hours": {
       "one": "{n} personne avec des heures",
       "other": "{n} personnes avec des heures"
+    },
+    "{n} days after the pay period ends": {
+      "one": "{n} jour après la fin de la période de paie",
+      "other": "{n} jours après la fin de la période de paie"
     }
   }
 }

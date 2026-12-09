@@ -154,15 +154,16 @@ export default function Person() {
                     <Row label={tx("Phone")} value={user.phone_number} locked={sealed} onClick={() => setEditor(text('phone_number', tx('Phone'), user.phone_number))} />
                     <Row label={tx("Address")} value={address} locked={sealed} onClick={() => setEditor(text('street', tx('Street'), user.street))} />
                     <Row label={tx("Date of birth")} value={dateOnly(user.dob)} locked={sealed} onClick={() => setEditor(text('dob', tx('Date of birth'), user.dob?.slice(0, 10), 'date'))} />
-                    <Row label={contractor ? tx("Business number") : tx("SIN")} value={contractor ? user.tax_registration_number : user.taxpayer_id ? '•••••' + user.taxpayer_id.slice(-3) : null}
-                        locked={!contractor && sealed}
-                        onClick={() => setEditor(contractor ? text('tax_registration_number', tx('GST/HST registration number'), user.tax_registration_number) : text('taxpayer_id', tx('SIN (9 digits)'), ''))} />
+                    {!contractor && <Row label={tx("SIN")} value={user.taxpayer_id ? '•••••' + user.taxpayer_id.slice(-3) : null} locked={sealed}
+                        onClick={() => setEditor(text('taxpayer_id', tx('SIN (9 digits)'), ''))} />}
                 </section>
 
                 <section className="card card-flush">
                     <div className="eyebrow">{tx("Employment")}</div>
                     <Row label={tx("Start date")} value={dateOnly(user.start_date ?? user.joined_at)} onClick={() => setEditor(text('start_date', tx('Start date'), (user.start_date ?? '').slice(0, 10), 'date'))} />
                     <Row label={tx("Employment type")} value={employmentLabel(user.employment_type)} onClick={() => setEditor({ kind: 'type' })} />
+                    {contractor && <Row label={tx("GST/HST registration #")} value={user.tax_registration_number} placeholder={tx("Not on file — no GST/HST is added to their pay")} tone={user.tax_registration_number ? undefined : 'caution'}
+                        onClick={() => setEditor(text('tax_registration_number', tx('GST/HST registration number'), user.tax_registration_number))} />}
                     <Row label={tx("Status")} value={statusLabel(user.status)} tone={user.status === 'terminated' ? 'danger' : user.status === 'inactive' ? 'caution' : undefined}
                         locked={self} onClick={() => setEditor({ kind: 'status' })} />
                     <Row label={tx("Pay rate")} value={user.current_rate != null ? `${money(user.current_rate)}/h${num(user.salary_amount) > 0 ? `  ·  ${money(user.salary_amount)}/yr` : ''}` : null}
@@ -220,7 +221,7 @@ export default function Person() {
                 <ChoiceDialog title={tx("Status")} options={[['active', tx("Active")], ['inactive', tx("Inactive")], ['terminated', tx("Terminated")]]} current={user.status} onClose={() => setEditor(null)} onPick={v => save('status', v)} />
             )}
             {editor?.kind === 'type' && (
-                <ChoiceDialog title={tx("Employment type")} options={[['full_time', tx("Full-time")], ['part_time', tx("Part-time")], ['casual', tx("Casual")], ['contractor', tx("Contractor")], ['salary', tx("Salaried")]]} current={user.employment_type ?? ''} onClose={() => setEditor(null)} onPick={v => save('employment_type', v)} />
+                <ChoiceDialog title={tx("Employment type")} options={[['full_time', tx("Full-time")], ['part_time', tx("Part-time")], ['casual', tx("Casual")], ['contractor', tx("Independent Contractor")], ['salary', tx("Salaried")]]} current={user.employment_type ?? ''} onClose={() => setEditor(null)} onPick={v => save('employment_type', v)} />
             )}
             {editor?.kind === 'jurisdiction' && (
                 <ChoiceDialog title={tx("Tax jurisdiction")} subtitle={tx("Taxes follow the province where this person reports to work — the organization’s, unless they work from an establishment in another one. Changes apply to pay periods calculated from now on.")}

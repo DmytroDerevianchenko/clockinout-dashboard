@@ -18,6 +18,9 @@ export type UserBalance = {
     socialSecurityAmount: number | null; medicareAmount: number | null;
     jurisdiction: string | null; jurisdictionSource: string | null; deductionsAvailable: boolean;
     employmentType: string | null; gstHstAmount: number | null; gstHstRate: number | null;
+    // What the editor may offer for a contractor (the province's rate even with
+    // no number on file), and whether a GST/HST number is on file (null = not a contractor).
+    gstHstSuggestedRate?: number | null; gstRegistered?: boolean | null;
     vacationPay: number | null; overtimePay: number | null; suggestedVacationPay: number | null; suggestedOvertimePay: number | null;
     vacationRate: number | null; vacationEnabled: boolean; overtimeEnabled: boolean;
     holidayPay: number | null; holidayPremium: number | null; suggestedHolidayPay: number | null; suggestedHolidayPremium: number | null;

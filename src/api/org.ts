@@ -52,6 +52,9 @@ export const orgApi = {
     create: (userId: number, body: Record<string, unknown>) => api<{ status: string; organizationId?: number }>('/create-organization', { userId, ...body }),
     remove: (userId: number, organizationId: number) => api('/delete-organization', { userId, organizationId }),
     setDefault: (userId: number, organizationId: number) => api('/set-default-organization', { userId, organizationId }),
+    // The signed-in person walks away; the employer keeps the record. Refused for
+    // the organization's creator and for someone on the clock there.
+    leave: (organizationId: number) => api('/leave-organization', { organizationId }),
     // The logo: a PNG of at most 512 px, sent as bare base64; read back as bytes.
     uploadLogo: (organizationId: number, logoBase64: string) => api('/org-logo', { organizationId, logoBase64 }),
     removeLogo: (organizationId: number) => api(`/org-logo?organizationId=${organizationId}`, undefined, 'DELETE'),

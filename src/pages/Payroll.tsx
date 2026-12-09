@@ -187,7 +187,7 @@ export default function Payroll() {
                                                 return (
                                                     <tr key={b.userId} className="row-click" {...rowOpens(() => setDetail({ period: p, b }))}>
                                                         <td><button className="row-link linkish" onClick={() => setDetail({ period: p, b })}><strong>{u?.full_name ?? `#${b.userId}`}</strong></button>
-                                                            <div className="faint small">{contractor ? tx("Contractor") : b.employmentType === 'casual' ? tx("Casual") : b.jurisdiction ?? ''}{b.manualOverride ? tx(" · edited by hand") : ''}</div></td>
+                                                            <div className="faint small">{contractor ? tx("Independent Contractor") : b.employmentType === 'casual' ? tx("Casual") : b.jurisdiction ?? ''}{b.manualOverride ? tx(" · edited by hand") : ''}</div></td>
                                                         <td>{hours(b.totalHours)}</td>
                                                         <td>{money(b.grossAmount ?? b.totalEarned)}</td>
                                                         <td>{contractor ? <span className="faint">+{money(b.gstHstAmount)} {tx("tax")}</span> : b.deductionsAvailable ? money(b.totalTax) : <span className="caution">n/a</span>}</td>

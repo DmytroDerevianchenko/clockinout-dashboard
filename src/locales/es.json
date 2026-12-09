@@ -898,7 +898,27 @@
     "To change the usual week: set next week up the way you want, then switch this off and on.": "Para cambiar la semana habitual: deja la próxima semana como la quieres y luego desactiva y activa este ajuste.",
     "Switching it off stops the planning. Shifts already planned stay.": "Al desactivarlo se deja de planificar. Los turnos ya planificados se quedan.",
     "On · {0}": "Activado · {0}",
-    "Usual week saved: {0}. {1} coming shifts planned.": "Semana habitual guardada: {0}. {1} próximos turnos planificados."
+    "Usual week saved: {0}. {1} coming shifts planned.": "Semana habitual guardada: {0}. {1} próximos turnos planificados.",
+    "Left the organization": "Abandonó la organización",
+    "They left the organization. Their record, hours and pay stay here. To bring them back, send an invitation.": "Abandonó la organización. Su ficha, sus horas y sus pagos se quedan aquí. Para que vuelva, envíale una invitación.",
+    "Independent Contractor": "Contratista independiente",
+    "Leave": "Abandonar",
+    "You left {0}": "Has abandonado {0}",
+    "Could not leave the organization": "No se pudo abandonar la organización",
+    "Leave {0}?": "¿Abandonar {0}?",
+    "Leave organization": "Abandonar la organización",
+    "It disappears from your list and you can no longer clock in there. Your hours, pay and paystubs stay with your employer, so download any paystub you need first. To come back, your employer invites you again.": "Desaparece de tu lista y ya no podrás registrar tu entrada allí. Tus horas, pagos y recibos se quedan con tu empleador, así que descarga antes los recibos que necesites. Para volver, tu empleador te invita de nuevo.",
+    "After {0} h a week, ×{1}": "A partir de {0} h a la semana, ×{1}",
+    "{0}% on every pay": "{0} % en cada pago",
+    "Holiday pay and premium for hours worked": "Pago del festivo y prima por las horas trabajadas",
+    "Shift reminder (minutes before)": "Recordatorio de turno (minutos antes)",
+    "Each person gets a notification this long before a planned shift starts (5 to 240 minutes).": "Cada persona recibe una notificación con esta antelación antes de que empiece un turno planificado (de 5 a 240 minutos).",
+    "Movement threshold (metres)": "Umbral de movimiento (metros)",
+    "Every {0} minutes the app checks where each person on the clock is. If they have moved more than {1} m from the last recorded spot, a “Location Changed” point is added to the route map. A smaller distance gives a more detailed route.": "Cada {0} minutos la app comprueba dónde está cada persona con el turno abierto. Si se ha movido más de {1} m desde el último punto registrado, se añade un punto «Cambio de ubicación» al mapa de ruta. Una distancia menor da una ruta más detallada.",
+    "Suggested ({0}% of gross): {1} — click to apply": "Sugerido ({0} % del bruto): {1} — haz clic para aplicarlo",
+    "No GST/HST registration number is on file for this person, so no tax is added automatically. Apply it only if they are registered and charge it, and add their number in Team.": "No hay número de registro de GST/HST de esta persona, así que no se añade el impuesto automáticamente. Aplícalo solo si está registrada y lo cobra, y añade su número en Equipo.",
+    "GST/HST registration #": "N.º de registro GST/HST",
+    "Not on file — no GST/HST is added to their pay": "No consta — no se añade GST/HST a su pago"
   },
   "plurals": {
     "Added {n} shifts to {0}": {
@@ -1027,6 +1047,10 @@
     "{n} people with hours": {
       "one": "{n} persona con horas",
       "other": "{n} personas con horas"
+    },
+    "{n} days after the pay period ends": {
+      "one": "{n} día después de que termina el período de pago",
+      "other": "{n} días después de que termina el período de pago"
     }
   }
 }

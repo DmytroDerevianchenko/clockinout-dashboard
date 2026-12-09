@@ -90,6 +90,10 @@ export function EditPayrollDialog({ period, b, name, onClose, onDone }: { period
     const deductions = isCasual ? Number(other) || 0
         : payrollTotalDeductions(Number(cpp) || 0, Number(ei) || 0, Number(ss) || 0, Number(med) || 0, Number(fed) || 0, Number(prov) || 0, Number(other) || 0);
     const net = round2(payrollNetAmount(isContractor, g, Number(gst) || 0, deductions));
+    // The province's rate, offered even when no GST/HST number is on file: the
+    // server adds nothing by itself then, and the employer decides here.
+    const suggRate = n(b.gstHstSuggestedRate ?? b.gstHstRate);
+    const suggGst = round2(g * suggRate);
 
     async function save() {
         if (!session || !org) return;
@@ -152,7 +156,11 @@ export function EditPayrollDialog({ period, b, name, onClose, onDone }: { period
             {isContractor && (
                 <>
                     <div className="eyebrow nopad">{tx("Tax added on top")}</div>
-                    <Money label={n(b.gstHstRate) > 0 ? tx("GST/HST ({0}%)", (n(b.gstHstRate) * 100).toFixed(0)) : tx("GST/HST")} value={gst} onChange={setGst} />
+                    <Money label={suggRate > 0 ? tx("GST/HST ({0}%)", String(+(suggRate * 100).toFixed(3))) : tx("GST/HST")} value={gst} onChange={setGst} />
+                    {suggRate > 0 && Math.abs((Number(gst) || 0) - suggGst) > 0.009 &&
+                        <button className="btn btn-sm" type="button" onClick={() => setGst(f2(suggGst))}>{tx("Suggested ({0}% of gross): {1} — click to apply", String(+(suggRate * 100).toFixed(3)), money(suggGst))}</button>}
+                    {b.gstRegistered === false && !isUs &&
+                        <p className="caution small">{tx("No GST/HST registration number is on file for this person, so no tax is added automatically. Apply it only if they are registered and charge it, and add their number in Team.")}</p>}
                 </>
             )}
             <div className="card" style={{ background: 'var(--accent-soft)', borderColor: 'transparent', marginTop: 8 }}>

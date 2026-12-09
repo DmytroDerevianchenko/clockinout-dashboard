@@ -13,7 +13,7 @@ import Dialog, { SaveFooter } from './Dialog';
 import { tx } from '../i18n';
 import { useToast } from './Toast';
 
-const TYPES = [['full_time', tx("Full-time")], ['part_time', tx("Part-time")], ['casual', tx("Casual")], ['contractor', tx("Contractor")], ['salary', tx("Salaried")]];
+const TYPES = [['full_time', tx("Full-time")], ['part_time', tx("Part-time")], ['casual', tx("Casual")], ['contractor', tx("Independent Contractor")], ['salary', tx("Salaried")]];
 
 export default function AddMemberDialog({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
     const { session, org } = useAuth();

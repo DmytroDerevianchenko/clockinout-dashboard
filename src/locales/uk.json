@@ -898,7 +898,27 @@
     "To change the usual week: set next week up the way you want, then switch this off and on.": "Щоб змінити звичний тиждень: налаштуйте наступний тиждень, як потрібно, а потім вимкніть і знову ввімкніть цей перемикач.",
     "Switching it off stops the planning. Shifts already planned stay.": "Вимкнення зупиняє планування. Уже заплановані зміни залишаються.",
     "On · {0}": "Увімкнено · {0}",
-    "Usual week saved: {0}. {1} coming shifts planned.": "Звичний тиждень збережено: {0}. Заплановано найближчих змін: {1}."
+    "Usual week saved: {0}. {1} coming shifts planned.": "Звичний тиждень збережено: {0}. Заплановано найближчих змін: {1}.",
+    "Left the organization": "Покинув(ла) організацію",
+    "They left the organization. Their record, hours and pay stay here. To bring them back, send an invitation.": "Людина покинула організацію. Її картка, години й виплати залишаються тут. Щоб повернути її, надішліть запрошення.",
+    "Independent Contractor": "Незалежний підрядник",
+    "Leave": "Покинути",
+    "You left {0}": "Ви покинули {0}",
+    "Could not leave the organization": "Не вдалося покинути організацію",
+    "Leave {0}?": "Покинути {0}?",
+    "Leave organization": "Покинути організацію",
+    "It disappears from your list and you can no longer clock in there. Your hours, pay and paystubs stay with your employer, so download any paystub you need first. To come back, your employer invites you again.": "Організація зникне з вашого списку, і відмічатися в ній ви більше не зможете. Ваші години, виплати й розрахункові листки залишаться в роботодавця, тож спершу завантажте потрібні листки. Щоб повернутися, роботодавець запросить вас знову.",
+    "After {0} h a week, ×{1}": "Після {0} год на тиждень, ×{1}",
+    "{0}% on every pay": "{0}% з кожною виплатою",
+    "Holiday pay and premium for hours worked": "Святкові та надбавка за відпрацьовані години",
+    "Shift reminder (minutes before)": "Нагадування про зміну (за скільки хвилин)",
+    "Each person gets a notification this long before a planned shift starts (5 to 240 minutes).": "Кожна людина отримує сповіщення за стільки хвилин до початку запланованої зміни (від 5 до 240 хвилин).",
+    "Movement threshold (metres)": "Поріг переміщення (метри)",
+    "Every {0} minutes the app checks where each person on the clock is. If they have moved more than {1} m from the last recorded spot, a “Location Changed” point is added to the route map. A smaller distance gives a more detailed route.": "Кожні {0} хв застосунок перевіряє, де перебуває кожна людина на зміні. Якщо вона перемістилася більш ніж на {1} м від останньої записаної точки, на карту маршруту додається точка «Зміна локації». Менша відстань дає детальніший маршрут.",
+    "Suggested ({0}% of gross): {1} — click to apply": "Пропозиція ({0}% від нарахованого): {1} — натисніть, щоб застосувати",
+    "No GST/HST registration number is on file for this person, so no tax is added automatically. Apply it only if they are registered and charge it, and add their number in Team.": "Для цієї людини не вказано реєстраційний номер GST/HST, тому податок автоматично не додається. Застосовуйте його, лише якщо людина зареєстрована й виставляє цей податок, і додайте її номер у розділі «Команда».",
+    "GST/HST registration #": "Реєстраційний № GST/HST",
+    "Not on file — no GST/HST is added to their pay": "Не вказано — GST/HST до виплати не додається"
   },
   "plurals": {
     "Added {n} shifts to {0}": {
@@ -1056,6 +1076,12 @@
       "few": "{n} особи з годинами",
       "many": "{n} осіб з годинами",
       "other": "{n} особи з годинами"
+    },
+    "{n} days after the pay period ends": {
+      "one": "{n} день після завершення розрахункового періоду",
+      "few": "{n} дні після завершення розрахункового періоду",
+      "many": "{n} днів після завершення розрахункового періоду",
+      "other": "{n} дня після завершення розрахункового періоду"
     }
   }
 }
