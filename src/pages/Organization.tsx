@@ -11,9 +11,15 @@ import { OrgList, OrgLogo } from '../components/OrgManagement';
 import AddressSearch from '../components/AddressSearch';
 import PlanCard from '../components/PlanCard';
 import PayrollConfigDialog from './PayrollConfig';
+import { useToast } from '../components/Toast';
 import { tx, txn } from '../i18n';
 
 // The server's pay period types, as the sentence the phones show for each.
+// Where each kind of period starts. Fixed by the server — not a setting.
+const PERIOD_ANCHOR: Record<string, string> = {
+    weekly: 'Monday to Sunday', bi_weekly: 'two weeks, Monday to Sunday', biweekly: 'two weeks, Monday to Sunday',
+    semi_monthly: 'the 1st to the 15th, and the 16th to the end of the month', monthly: 'the 1st to the end of the month',
+};
 const PERIOD_TYPES: Record<string, string> = { weekly: 'Weekly', bi_weekly: 'Every two weeks', biweekly: 'Every two weeks', semi_monthly: 'Twice a month', monthly: 'Monthly' };
 
 export default function Organization() {
@@ -23,6 +29,7 @@ export default function Organization() {
     const [error, setError] = useState<string | null>(null);
     const [editDetails, setEditDetails] = useState(false);
     const [payrollConfig, setPayrollConfig] = useState(false);
+    const [periodType, setPeriodType] = useState(false);
 
     const load = useCallback(() => {
         if (!session || !org) return;
@@ -72,6 +79,9 @@ export default function Organization() {
                     (the same dialog opens from the Payroll page). */}
                 <section className="card">
                     <div className="person-head"><h2>{tx("Payroll configuration")}</h2><button className="btn" onClick={() => setPayrollConfig(true)}>{tx("Edit")}</button></div>
+                    <div className="kv"><span>{tx("Pay period")}</span><span>{tx(PERIOD_TYPES[row.pay_period_type] ?? row.pay_period_type)}
+                        {PERIOD_ANCHOR[row.pay_period_type] && <span className="muted small"> — {tx(PERIOD_ANCHOR[row.pay_period_type])}</span>}
+                        <button className="btn btn-sm" style={{ marginLeft: 10 }} onClick={() => setPeriodType(true)}>{tx("Change")}</button></span></div>
                     <div className="kv"><span>{tx("Pay day")}</span><span>{txn(payDay, '{n} day after the pay period ends', '{n} days after the pay period ends')}</span></div>
                     <div className="kv"><span>{tx("Overtime")}</span><span>{pc.overtime_enabled ? tx("After {0} h a week, ×{1}", String(pc.overtime?.threshold_week ?? 44), String(pc.overtime?.multiplier ?? 1.5)) : tx("Off")}</span></div>
                     <div className="kv"><span>{tx("Vacation pay")}</span><span>{pc.vacation_pay_enabled ? tx("{0}% on every pay", String(+(n(pc.vacation_pay_rate ?? 0.04) * 100).toFixed(2))) : tx("Off")}</span></div>
@@ -120,8 +130,38 @@ export default function Organization() {
                 <OrgList />
             </div>
             {editDetails && <DetailsDialog row={row} onClose={() => setEditDetails(false)} onDone={() => { setEditDetails(false); load(); }} />}
+            {periodType && <PayPeriodDialog row={row} onClose={() => setPeriodType(false)} onDone={() => { setPeriodType(false); load(); }} />}
             {payrollConfig && <PayrollConfigDialog onClose={() => setPayrollConfig(false)} onDone={() => { setPayrollConfig(false); load(); }} />}
         </>
+    );
+}
+
+// The pay schedule: weekly, every two weeks, twice a month or monthly. The
+// server replaces only the periods that have not started; the current one
+// runs to its end and the new kind begins the day after.
+function PayPeriodDialog({ row, onClose, onDone }: { row: OrgRow; onClose: () => void; onDone: () => void }) {
+    const toast = useToast();
+    const current = row.pay_period_type === 'biweekly' ? 'bi_weekly' : row.pay_period_type;
+    const [type, setType] = useState(current);
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    async function save() {
+        setSaving(true); setError(null);
+        try { await orgApi.setPayPeriod(row.id, type); toast(tx("Pay schedule updated")); onDone(); }
+        catch (e) { setError(e instanceof ApiError ? e.message : tx("Could not save")); setSaving(false); }
+    }
+
+    return (
+        <Dialog title={tx("Pay period")} onClose={onClose} footer={<SaveFooter onCancel={onClose} onSave={save} saving={saving} disabled={type === current} />}
+            subtitle={tx("How often the crew is paid. Each kind has its own fixed start, so there is no start day to choose.")}>
+            {['bi_weekly', 'weekly', 'semi_monthly', 'monthly'].map(t => (
+                <label className="check" key={t}><input type="radio" name="pay-period-type" checked={type === t} onChange={() => setType(t)} /> {tx(PERIOD_TYPES[t])}
+                    <span className="muted small"> — {tx(PERIOD_ANCHOR[t])}</span></label>
+            ))}
+            {type !== current && <p className="caution small">{tx("This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.")}</p>}
+            {error && <p className="error-line">{error}</p>}
+        </Dialog>
     );
 }
 
@@ -172,7 +212,7 @@ function DetailsDialog({ row, onClose, onDone }: { row: OrgRow; onClose: () => v
     }
     return (
         <Dialog title={tx("Organization details")} wide onClose={onClose} footer={<SaveFooter onCancel={onClose} onSave={save} saving={saving} disabled={!f.name.trim()} />}
-            subtitle={tx("The province decides taxes, overtime and holiday pay for everyone; pay period type and start day are changed on the phone.")}>
+            subtitle={tx("The province decides taxes, overtime and holiday pay for everyone.")}>
             <label className="field"><span>{tx("Name")}</span><input value={f.name} onChange={set('name')} /></label>
             <AddressSearch placeholder={tx("Search for the address (fills the fields below)")} onPick={a => setF(v => ({ ...v, street: a.street, city: a.city, province: a.province, postal: a.postalCode, country: a.countryCode }))} />
             <div className="grid-2">

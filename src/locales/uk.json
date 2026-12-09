@@ -918,7 +918,16 @@
     "Suggested ({0}% of gross): {1} — click to apply": "Пропозиція ({0}% від нарахованого): {1} — натисніть, щоб застосувати",
     "No GST/HST registration number is on file for this person, so no tax is added automatically. Apply it only if they are registered and charge it, and add their number in Team.": "Для цієї людини не вказано реєстраційний номер GST/HST, тому податок автоматично не додається. Застосовуйте його, лише якщо людина зареєстрована й виставляє цей податок, і додайте її номер у розділі «Команда».",
     "GST/HST registration #": "Реєстраційний № GST/HST",
-    "Not on file — no GST/HST is added to their pay": "Не вказано — GST/HST до виплати не додається"
+    "Not on file — no GST/HST is added to their pay": "Не вказано — GST/HST до виплати не додається",
+    "Monday to Sunday": "з понеділка по неділю",
+    "two weeks, Monday to Sunday": "два тижні, з понеділка по неділю",
+    "the 1st to the 15th, and the 16th to the end of the month": "з 1-го по 15-те і з 16-го до кінця місяця",
+    "the 1st to the end of the month": "з 1-го до кінця місяця",
+    "Change": "Змінити",
+    "Pay schedule updated": "Графік виплат оновлено",
+    "The province decides taxes, overtime and holiday pay for everyone.": "Провінція визначає податки, понаднормові та оплату святкових для всіх.",
+    "How often the crew is paid. Each kind has its own fixed start, so there is no start day to choose.": "Як часто платять команді. Кожен тип має свій сталий початок, тож день початку обирати не потрібно.",
+    "This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.": "Це замінить усі майбутні розрахункові періоди одразу після завершення поточного. Минулі та поточний періоди, а також прив’язані до них нарахування й платежі, не змінюються."
   },
   "plurals": {
     "Added {n} shifts to {0}": {

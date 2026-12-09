@@ -918,7 +918,16 @@
     "Suggested ({0}% of gross): {1} — click to apply": "Sugerido ({0} % del bruto): {1} — haz clic para aplicarlo",
     "No GST/HST registration number is on file for this person, so no tax is added automatically. Apply it only if they are registered and charge it, and add their number in Team.": "No hay número de registro de GST/HST de esta persona, así que no se añade el impuesto automáticamente. Aplícalo solo si está registrada y lo cobra, y añade su número en Equipo.",
     "GST/HST registration #": "N.º de registro GST/HST",
-    "Not on file — no GST/HST is added to their pay": "No consta — no se añade GST/HST a su pago"
+    "Not on file — no GST/HST is added to their pay": "No consta — no se añade GST/HST a su pago",
+    "Monday to Sunday": "de lunes a domingo",
+    "two weeks, Monday to Sunday": "dos semanas, de lunes a domingo",
+    "the 1st to the 15th, and the 16th to the end of the month": "del 1 al 15 y del 16 al fin de mes",
+    "the 1st to the end of the month": "del 1 al fin de mes",
+    "Change": "Cambiar",
+    "Pay schedule updated": "Calendario de pago actualizado",
+    "The province decides taxes, overtime and holiday pay for everyone.": "La provincia determina los impuestos, las horas extra y el pago de festivos para todos.",
+    "How often the crew is paid. Each kind has its own fixed start, so there is no start day to choose.": "Cada cuánto se paga al equipo. Cada tipo tiene su inicio fijo, así que no hay día de inicio que elegir.",
+    "This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.": "Esto reemplaza todos los próximos períodos de pago, a partir del fin del período actual. Los períodos pasados y el actual, y cualquier nómina o pago asociado, no se ven afectados."
   },
   "plurals": {
     "Added {n} shifts to {0}": {
