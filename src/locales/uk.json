@@ -933,7 +933,9 @@
     "Employer CPP and EI": "CPP та EI роботодавця",
     "GST/HST paid to contractors": "GST/HST, сплачений підрядникам",
     "Total labour cost": "Усього витрат на працю",
-    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "Не входить у витрати: бізнес, зареєстрований для GST/HST, повертає його від CRA."
+    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "Не входить у витрати: бізнес, зареєстрований для GST/HST, повертає його від CRA.",
+    "Working now, by job": "Зараз працюють, за об’єктами",
+    "Labour cost so far · live": "Витрати на працю досі · наживо"
   },
   "plurals": {
     "Added {n} shifts to {0}": {

@@ -284,6 +284,22 @@ td.actions .btn + .btn { margin-left: 6px; }
 .week.over .bar div { background: var(--danger); }
 .week.near span { color: var(--caution-ink); } .week.over span { color: var(--danger); }
 
+/* ── Quick look (Home): who is working, job by job, with the live cost ── */
+.ql-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.ql-head .dot { margin-right: 8px; }
+.ql-table td { border-top: 1px solid var(--line); border-bottom: 0; }
+.ql-people { width: 1%; white-space: nowrap; }
+.ql-figures { display: inline-flex; align-items: center; gap: 2px; min-width: 52px; }
+.ql-figure > g { fill: currentColor; stroke: var(--surface); stroke-width: 1.4; paint-order: stroke; transform-box: fill-box; transform-origin: 50% 100%; animation: ql-in var(--slow) var(--ease-emph) both; animation-delay: inherit; }
+@keyframes ql-in { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ql-cost { text-align: right; white-space: nowrap; width: 1%; min-width: 150px; }
+.ql-amount { font-variant-numeric: tabular-nums; font-weight: 600; }
+.ql-amount .faint { font-weight: 400; }
+.ql-bar { height: 2px; border-radius: 2px; background: var(--line); margin-top: 6px; overflow: hidden; }
+.ql-bar i { display: block; height: 100%; background: var(--accent); transition: width var(--slow) var(--ease-emph); }
+.ql-bar i.caution { background: var(--caution); } .ql-bar i.danger { background: var(--danger); }
+@media (prefers-reduced-motion: reduce) { .ql-figure > g { animation: none; } }
+
 /* ── Record ── */
 .person-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .groups { display: grid; gap: 16px; }

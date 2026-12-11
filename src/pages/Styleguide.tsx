@@ -8,6 +8,7 @@ import Dialog, { SaveFooter } from '../components/Dialog';
 import ThemeSwitch from '../components/ThemeSwitch';
 import LangSwitch from '../components/LangSwitch';
 import { PlanCardView } from '../components/PlanCard';
+import { QuickLookView } from '../components/QuickLook';
 import { PeriodBody } from './Remittances';
 import type { RemitPeriod } from '../api/payroll';
 
@@ -102,6 +103,17 @@ export default function Styleguide() {
                         <button className="btn btn-sm">See the month</button>
                     </div>
                 </div>
+
+                {/* ── Quick look (Home) ── */}
+                <QuickLookView hoursSinceAnswer={0.02} onOpen={() => {}} reply={{ people: 9, jobs: [
+                    { job_id: 1, job_name: 'Maple Street framing', budget: 40000, cost: 28926.2, running_cost: 1027.6, running_per_hour: 145,
+                      people: ['Alex Rivera', 'Sam Okafor', 'Lena Novak', 'Tom Baker', 'Ivo Marin', 'Nora Lind'].map((n, i) => ({ user_id: i, full_name: n, first_name: n.split(' ')[0], on_break: i === 5, clock_in_time: null })) },
+                    { job_id: 2, job_name: 'Lakeshore townhouses, block C', budget: 12000, cost: 11350, running_cost: 240, running_per_hour: 76,
+                      people: ['Marta Diaz', 'Jon Pike'].map((n, i) => ({ user_id: 10 + i, full_name: n, first_name: n.split(' ')[0], on_break: false, clock_in_time: null })) },
+                    { job_id: 3, job_name: 'Shop', budget: 0, cost: 4210.5, running_cost: 96, running_per_hour: 34,
+                      people: [{ user_id: 20, full_name: 'Val Petrenko', first_name: 'Val', on_break: false, clock_in_time: null }] },
+                ] }} />
+                <div style={{ height: 14 }} />
 
                 {/* ── Maps ── */}
                 <div className="groups"><PlanCardView saving={false} onGotIt={() => {}} b={{ mode: 'shadow', status: 'early_access', plan: 'free', isAdmin: true, acknowledgedAt: null, organizations: 2, rule: { freePeople: 5, pricePerExtraPerson: 5, currency: 'CAD', noticeDays: 60 }, thisMonth: { month: '2026-11', peopleWorked: 10, accountPeople: 12, billablePeople: 7, amount: 35 }, lastMonth: { month: '2026-10', peopleWorked: 4, accountPeople: 4, billablePeople: 0, amount: 0 } }} /></div>

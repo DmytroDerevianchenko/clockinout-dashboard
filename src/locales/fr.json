@@ -933,7 +933,9 @@
     "Employer CPP and EI": "RPC et AE de l’employeur",
     "GST/HST paid to contractors": "TPS/TVH payée aux sous-traitants",
     "Total labour cost": "Coût total de main-d’œuvre",
-    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "Non compté dans le coût : une entreprise inscrite à la TPS/TVH la récupère auprès de l’ARC."
+    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "Non compté dans le coût : une entreprise inscrite à la TPS/TVH la récupère auprès de l’ARC.",
+    "Working now, by job": "Au travail maintenant, par projet",
+    "Labour cost so far · live": "Coût de main-d’œuvre à ce jour · en direct"
   },
   "plurals": {
     "Added {n} shifts to {0}": {

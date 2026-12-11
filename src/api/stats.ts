@@ -33,7 +33,16 @@ export type JobStats = {
     workers: { user_id: number; full_name: string; hours: number; earned: number; shifts: number; avg_rate: number; first_worked: string | null; last_worked: string | null; cost?: number }[];
 };
 
+// GET /quick-look — who is on the clock right now, job by job (admins). cost = on the books;
+// running_cost + running_per_hour = the open shifts, for the live figure (components/QuickLook.tsx).
+export type QuickLookJob = {
+    job_id: number; job_name: string; budget: number; cost: number; running_cost?: number; running_per_hour?: number;
+    people: { user_id: number; full_name: string; first_name: string; on_break: boolean; clock_in_time: string | null }[];
+};
+export type QuickLookReply = { people: number; jobs: QuickLookJob[] };
+
 export const statsApi = {
+    quickLook: (organizationId: number) => apiGet<QuickLookReply>('/quick-look', { organizationId }),
     team: (userId: number, organizationId: number, year?: number) => apiGet<TeamStats>('/team-stats', { userId, organizationId, year }),
     teamPdf: (userId: number, organizationId: number, year?: number) => api<Pdf>('/team-stats-pdf', { userId, organizationId, year }),
     teamCsv: (userId: number, organizationId: number, year?: number) => api<{ csv_url?: string }>('/team-csv', { userId, organizationId, year }),

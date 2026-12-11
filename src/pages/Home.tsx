@@ -13,6 +13,7 @@ import { useAuth } from '../auth';
 import { initialsOf } from '../layout/Shell';
 import { SkeletonCards, SkeletonTable, Sk } from '../components/Skeleton';
 import { tx, lang, txn } from '../i18n';
+import QuickLook from '../components/QuickLook';
 
 function since(iso: string | null): string {
     if (!iso) return '';
@@ -98,6 +99,9 @@ export default function Home() {
                     <div className="faint small">{watch ? (watch.length ? tx("{0} over {1} h this week", over, ot.threshold) : tx("Nobody near {0} h this week", ot.threshold)) : tx("{0} inactive or terminated", users.length - active.length)}</div>
                 </Link>
             </div>
+
+            {/* By job, with the live labour cost — admins only; absent when nobody is working. */}
+            <QuickLook />
 
             <div className="card card-flush">
                 <div className="eyebrow">{tx("On the clock")}</div>

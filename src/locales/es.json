@@ -933,7 +933,9 @@
     "Employer CPP and EI": "CPP y EI del empleador",
     "GST/HST paid to contractors": "GST/HST pagado a contratistas",
     "Total labour cost": "Costo laboral total",
-    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "No se cuenta en el costo: una empresa registrada para GST/HST lo recupera de la CRA."
+    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "No se cuenta en el costo: una empresa registrada para GST/HST lo recupera de la CRA.",
+    "Working now, by job": "Trabajando ahora, por trabajo",
+    "Labour cost so far · live": "Costo laboral hasta ahora · en vivo"
   },
   "plurals": {
     "Added {n} shifts to {0}": {
