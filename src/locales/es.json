@@ -927,7 +927,13 @@
     "Pay schedule updated": "Calendario de pago actualizado",
     "The province decides taxes, overtime and holiday pay for everyone.": "La provincia determina los impuestos, las horas extra y el pago de festivos para todos.",
     "How often the crew is paid. Each kind has its own fixed start, so there is no start day to choose.": "Cada cuánto se paga al equipo. Cada tipo tiene su inicio fijo, así que no hay día de inicio que elegir.",
-    "This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.": "Esto reemplaza todos los próximos períodos de pago, a partir del fin del período actual. Los períodos pasados y el actual, y cualquier nómina o pago asociado, no se ven afectados."
+    "This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.": "Esto reemplaza todos los próximos períodos de pago, a partir del fin del período actual. Los períodos pasados y el actual, y cualquier nómina o pago asociado, no se ven afectados.",
+    "Wages (hours × rate)": "Salarios (horas × tarifa)",
+    "Added on payroll (vacation, overtime, holiday pay)": "Añadido en nómina (vacaciones, horas extra, festivos)",
+    "Employer CPP and EI": "CPP y EI del empleador",
+    "GST/HST paid to contractors": "GST/HST pagado a contratistas",
+    "Total labour cost": "Costo laboral total",
+    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "No se cuenta en el costo: una empresa registrada para GST/HST lo recupera de la CRA."
   },
   "plurals": {
     "Added {n} shifts to {0}": {

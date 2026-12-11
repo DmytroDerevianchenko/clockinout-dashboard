@@ -927,7 +927,13 @@
     "Pay schedule updated": "Calendrier de paie mis à jour",
     "The province decides taxes, overtime and holiday pay for everyone.": "La province détermine les impôts, les heures supplémentaires et l’indemnité de jour férié pour tout le monde.",
     "How often the crew is paid. Each kind has its own fixed start, so there is no start day to choose.": "La fréquence de paie de l’équipe. Chaque type a son début fixe : il n’y a donc pas de jour de début à choisir.",
-    "This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.": "Cela remplace toutes les périodes de paie à venir, à compter de la fin de la période en cours. Les périodes passées et courante, ainsi que les paies ou paiements qui y sont rattachés, ne sont pas touchées."
+    "This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.": "Cela remplace toutes les périodes de paie à venir, à compter de la fin de la période en cours. Les périodes passées et courante, ainsi que les paies ou paiements qui y sont rattachés, ne sont pas touchées.",
+    "Wages (hours × rate)": "Salaires (heures × taux)",
+    "Added on payroll (vacation, overtime, holiday pay)": "Ajouté à la paie (vacances, heures supplémentaires, jours fériés)",
+    "Employer CPP and EI": "RPC et AE de l’employeur",
+    "GST/HST paid to contractors": "TPS/TVH payée aux sous-traitants",
+    "Total labour cost": "Coût total de main-d’œuvre",
+    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "Non compté dans le coût : une entreprise inscrite à la TPS/TVH la récupère auprès de l’ARC."
   },
   "plurals": {
     "Added {n} shifts to {0}": {

@@ -927,7 +927,13 @@
     "Pay schedule updated": "Графік виплат оновлено",
     "The province decides taxes, overtime and holiday pay for everyone.": "Провінція визначає податки, понаднормові та оплату святкових для всіх.",
     "How often the crew is paid. Each kind has its own fixed start, so there is no start day to choose.": "Як часто платять команді. Кожен тип має свій сталий початок, тож день початку обирати не потрібно.",
-    "This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.": "Це замінить усі майбутні розрахункові періоди одразу після завершення поточного. Минулі та поточний періоди, а також прив’язані до них нарахування й платежі, не змінюються."
+    "This replaces all upcoming pay periods, starting right after the current period ends. Past and current pay periods, and any payroll or payments attached to them, are not affected.": "Це замінить усі майбутні розрахункові періоди одразу після завершення поточного. Минулі та поточний періоди, а також прив’язані до них нарахування й платежі, не змінюються.",
+    "Wages (hours × rate)": "Заробіток (години × ставка)",
+    "Added on payroll (vacation, overtime, holiday pay)": "Додано при нарахуванні (відпускні, понаднормові, святкові)",
+    "Employer CPP and EI": "CPP та EI роботодавця",
+    "GST/HST paid to contractors": "GST/HST, сплачений підрядникам",
+    "Total labour cost": "Усього витрат на працю",
+    "Not counted in the cost: a business registered for GST/HST claims it back from the CRA.": "Не входить у витрати: бізнес, зареєстрований для GST/HST, повертає його від CRA."
   },
   "plurals": {
     "Added {n} shifts to {0}": {

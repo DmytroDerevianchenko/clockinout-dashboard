@@ -26,8 +26,11 @@ export type InvoiceStats = Year & {
 };
 export type JobStats = {
     job_id: number; job_name: string;
-    totals: { hours: number; earned: number; shifts: number; workers: number };
-    workers: { user_id: number; full_name: string; hours: number; earned: number; shifts: number; avg_rate: number; first_worked: string | null; last_worked: string | null }[];
+    // earned = the wages (hours × rate). What the job COST is more: earned + added (what payroll put on top:
+    // vacation pay, overtime, holiday pay) + employer (the employer's own CPP and EI) = cost. GST/HST paid to
+    // contractors is counted only when it cannot be claimed back (gst_recoverable false = no registration number).
+    totals: { hours: number; earned: number; shifts: number; workers: number; added?: number; employer?: number; gst_hst?: number; gst_recoverable?: boolean; cost?: number };
+    workers: { user_id: number; full_name: string; hours: number; earned: number; shifts: number; avg_rate: number; first_worked: string | null; last_worked: string | null; cost?: number }[];
 };
 
 export const statsApi = {

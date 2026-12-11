@@ -181,9 +181,37 @@ export function JobStatsDialog({ jobId, onClose }: { jobId: number; onClose: () 
         <Frame title={data ? tx('{0} · statistics', data.job_name) : tx("Job statistics")} onClose={onClose} error={error} loading={!data}
             exports={session && org ? [{ label: tx("PDF"), run: async () => { const r = await statsApi.jobPdf(session.userId, org.organization_id, jobId); return r.pdf_url ?? r.pdfUrl; } }] : []}>
             {data && <>
-                <Tiles items={[{ label: tx("Hours"), value: hrs(data.totals.hours) }, { label: tx("Labour cost"), value: money(data.totals.earned) }, { label: tx("Shifts"), value: String(data.totals.shifts) }, { label: tx("People"), value: String(data.totals.workers) }]} />
-                <Bars title={tx("Hours by person")} empty={tx("Nobody has worked on this job yet.")} rows={data.workers.map(w => ({ key: w.user_id, label: w.full_name, sub: `${txn(w.shifts, '{n} shift', '{n} shifts')} · ${money(w.earned)}${w.last_worked ? ' · ' + tx('last {0}', dateOnly(w.last_worked)) : ''}`, value: w.hours, text: hrs(w.hours) }))} />
+                <Tiles items={[{ label: tx("Hours"), value: hrs(data.totals.hours) }, { label: tx("Labour cost"), value: money(data.totals.cost ?? data.totals.earned) }, { label: tx("Shifts"), value: String(data.totals.shifts) }, { label: tx("People"), value: String(data.totals.workers) }]} />
+                <Bars title={tx("Hours by person")} empty={tx("Nobody has worked on this job yet.")} rows={data.workers.map(w => ({ key: w.user_id, label: w.full_name, sub: `${txn(w.shifts, '{n} shift', '{n} shifts')} · ${money(w.cost ?? w.earned)}${w.last_worked ? ' · ' + tx('last {0}', dateOnly(w.last_worked)) : ''}`, value: w.hours, text: hrs(w.hours) }))} />
+                <JobCostLines t={data.totals} />
             </>}
         </Frame>
+    );
+}
+
+// From wages to cost — shown only when payroll put something on top of the wages.
+// GST/HST paid to contractors: a registered business claims it back, so it is shown apart, not counted.
+function JobCostLines({ t }: { t: JobStats['totals'] }) {
+    const added = t.added ?? 0, employer = t.employer ?? 0, gst = t.gst_hst ?? 0;
+    if (!added && !employer && !gst) return null;
+    const recoverable = t.gst_recoverable !== false;
+    const row = (label: string, value: number, strong = false, muted = false) => (
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '3px 0', fontWeight: strong ? 600 : undefined }} className={muted ? 'muted' : undefined}>
+            <span>{label}</span><span style={{ fontVariantNumeric: 'tabular-nums' }}>{money(value)}</span>
+        </div>
+    );
+    return (
+        <div className="small" style={{ marginTop: 16, borderTop: '1px solid var(--hairline, rgba(128,128,128,.25))', paddingTop: 10 }}>
+            {row(tx("Wages (hours × rate)"), t.earned)}
+            {added ? row(tx("Added on payroll (vacation, overtime, holiday pay)"), added) : null}
+            {employer ? row(tx("Employer CPP and EI"), employer) : null}
+            {gst && !recoverable ? row(tx("GST/HST paid to contractors"), gst) : null}
+            {row(tx("Total labour cost"), t.cost ?? t.earned, true)}
+            {gst && recoverable ? <>
+                <div style={{ height: 8 }} />
+                {row(tx("GST/HST paid to contractors"), gst, false, true)}
+                <div className="muted">{tx("Not counted in the cost: a business registered for GST/HST claims it back from the CRA.")}</div>
+            </> : null}
+        </div>
     );
 }
