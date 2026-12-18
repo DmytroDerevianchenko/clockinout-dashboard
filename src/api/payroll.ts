@@ -41,8 +41,12 @@ export type PayPeriod = {
 export type PayPeriodsReply = { status: string; payPeriods: PayPeriod[]; availableYears: number[]; earnedYearly: number; paidYearly: number };
 
 export const payroll = {
+    // activeOnly: the list holds a row for every person in every period, and on a
+    // real crew four in five are empty (nobody worked, nothing paid). Every page
+    // here shows only rows with hours, a pay run or a payment, so the empty ones
+    // are left on the server: a quarter of the size, the same figures.
     periods: (userId: number, organizationId: number, year: number) =>
-        apiGet<PayPeriodsReply>('/pay-periods', { userId, organizationId, year }),
+        apiGet<PayPeriodsReply>('/pay-periods', { userId, organizationId, year, activeOnly: 1 }),
     paystub: (user_id: number, organization_id: number, pay_period_id: number) =>
         api<{ status: string; pdf_url?: string }>('/generate-paystub', { user_id, organization_id, pay_period_id, design: 'standard' }),
     // Several pay periods of one person as ONE PDF (a page per period, oldest first).
